@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quervo — propuesta cinematográfica
 
-## Getting Started
+Versión con portada cinematográfica, portfolio, servicios, preloader tipográfico y navegación de cristal ahumado.
 
-First, run the development server:
+Esta rama sirve directamente los archivos de `dist/`. La implementación anterior de Next.js se conserva en `app/` y `src/`; los cambios de esta propuesta se realizan en `dist/`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Vista local
+
+Desde la raíz del repositorio:
+
+```sh
+python -m http.server 4173 --directory dist
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir http://localhost:4173. Recargar sin fragmento de URL para reproducir la intro. Se puede saltar con el botón o Escape; con movimiento reducido se muestra directamente la página.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Desplegar en Vercel cuando corresponda
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Rama: `codex/quervo-cinematic-vercel`.
 
-## Learn More
+`vercel.json` configura:
 
-To learn more about Next.js, take a look at the following resources:
+- Framework: Other.
+- Root Directory: raíz del repositorio.
+- Output Directory: `dist`.
+- Install Command y Build Command: vacíos; la versión es estática y ya está construida.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los despliegues automáticos están desactivados **solo para esta rama** para que subir la propuesta no publique una nueva versión. Cuando se quiera desplegar, usar **Deployments → Create Deployment** en Vercel e indicar esta rama o su commit. Si después se desea desplegar automáticamente cada cambio de esta rama, eliminar su entrada de `git.deploymentEnabled` o ponerla en `true`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Antes de publicar con un dominio definitivo, actualizar en `dist/index.html` las URLs absolutas de `og:url`, `og:image` y `twitter:image`, que todavía apuntan a la vista privada de la propuesta.
 
-## Deploy on Vercel
+Referencias oficiales: [configuración estática](https://vercel.com/docs/project-configuration/vercel-json), [control de despliegues por rama](https://vercel.com/docs/project-configuration/git-configuration), [despliegue desde una referencia Git](https://vercel.com/docs/git#creating-a-deployment-from-a-git-reference).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Archivos principales
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Archivo | Contenido |
+| --- | --- |
+| `dist/index.html` | Marca, textos, proyectos, enlaces y metadatos |
+| `dist/styles.css` | Diseño adaptable, navbar ahumado y preloader |
+| `dist/script.js` | Enfoque al desplazarse y navegación activa |
+| `dist/intro.js` | Querido Cuervo → Quervo → Q → revelado |
+| `dist/work/` | Imágenes de proyectos |
+| `dist/visuals/` | Imágenes de la dirección visual |
+| `dist/og.png` | Imagen social existente |
+
+La guía para integrar el material del cliente está en [docs/CLIENT_ASSETS.md](docs/CLIENT_ASSETS.md).
+
+## Validación realizada
+
+- Estilos compilados, incluyendo backdrop blur, móvil y transparencia reducida.
+- JavaScript revisado sintácticamente.
+- Secuencia del preloader y desbloqueo comprobados al terminar, saltar, pulsar Escape, activar movimiento reducido y simular un fallo.
+- Enlaces internos y recursos locales verificados.
+
+El despliegue en Vercel queda pendiente de la decisión del propietario.
